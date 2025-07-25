@@ -3,7 +3,7 @@ using UnityEngine;
 public class enemy_bullet : MonoBehaviour
 {
 
-    public float bullet_speed = 8f;  //弾の速度
+    public float bullet_speed = 8f;   //弾の速度
     
     void Update()
     {
