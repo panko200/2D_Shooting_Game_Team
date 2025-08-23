@@ -3,22 +3,23 @@ using UnityEngine;
 public class enemy_bullet : MonoBehaviour
 {
 
-    public float bullet_speed = 8f;   //å¼¾ã®é€Ÿåº¦
-    
+    public float bullet_speed = 8f;  //’e‚Ì‘¬“x
+
     void Update()
     {
         transform.Translate(Vector2.up * bullet_speed * Time.deltaTime);
         if (transform.position.y < -10f)
         {
-            Destroy(gameObject); //ç”»é¢å¤–ã«å‡ºãŸã‚‰å¼¾ã‚’ç ´å£Š
+            Destroy(gameObject); //‰æ–ÊŠO‚Éo‚½‚ç’e‚ğ”j‰ó
         }
     }
 
-    void OnTriggerEnter2D(Collider2D other){
+    void OnTriggerEnter2D(Collider2D other)
+    {
         if (other.gameObject.CompareTag("Player"))
         {
-            //æ®‹æ©Ÿæ¸›ã‚‰ã—ãŸã„ï¼
-            Destroy(gameObject); //å¼¾ã‚’ç ´å£Š
+            //c‹@Œ¸‚ç‚µ‚½‚¢I
+            Destroy(gameObject); //’e‚ğ”j‰ó
         }
     }
 }
