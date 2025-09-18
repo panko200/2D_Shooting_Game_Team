@@ -2,55 +2,66 @@ using UnityEngine;
 
 public class enemy_move_1 : MonoBehaviour
 {
-    // ˆÚ“®‚Ì§ŒÀˆÊ’uiŒöŠJ•Ï”j
+    // ï¿½Ú“ï¿½ï¿½Ìï¿½ï¿½ï¿½ï¿½Ê’uï¿½iï¿½ï¿½ï¿½Jï¿½Ïï¿½ï¿½j
     public float limit_position_left;
     public float limit_position_right;
 
-    // ˆÚ“®‘¬“x
+    // ï¿½Ú“ï¿½ï¿½ï¿½ï¿½x
     public float moveSpeed = 2.0f;
 
-    // Å‰‚É‰EŒü‚«‚É“®‚­‚©‚Ç‚¤‚©
+    // ï¿½Åï¿½ï¿½É‰Eï¿½ï¿½ï¿½ï¿½ï¿½É“ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ç‚ï¿½ï¿½ï¿½
     public bool right_start;
 
-    // Œ»İA‰EŒü‚«‚É“®‚¢‚Ä‚¢‚é‚©‚Ç‚¤‚©‚Ìƒtƒ‰ƒO
+    // ï¿½ï¿½ï¿½İAï¿½Eï¿½ï¿½ï¿½ï¿½ï¿½É“ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½é‚©ï¿½Ç‚ï¿½ï¿½ï¿½ï¿½Ìƒtï¿½ï¿½ï¿½O
     private bool isMovingRight;
 
     void Start()
     {
-        // right_start‚Ìİ’è‚É‰‚¶‚Ä‰Šú•ûŒü‚ğŒˆ’è
+        // right_startï¿½Ìİ’ï¿½É‰ï¿½ï¿½ï¿½ï¿½Äï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         isMovingRight = right_start;
     }
 
     void Update()
     {
-        // Œ»İ‚ÌˆÊ’u‚ğæ“¾
+        // ï¿½ï¿½ï¿½İ‚ÌˆÊ’uï¿½ï¿½ï¿½æ“¾
         Vector3 currentPosition = transform.position;
 
-        // X²‚ÌˆÚ“®•ûŒü‚ğŒˆ’è
+        // Xï¿½ï¿½ï¿½ÌˆÚ“ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         if (isMovingRight)
         {
-            // ‰E‚ÉˆÚ“®
+            // ï¿½Eï¿½ÉˆÚ“ï¿½
             currentPosition.x += moveSpeed * Time.deltaTime;
         }
         else
         {
-            // ¶‚ÉˆÚ“®
+            // ï¿½ï¿½ï¿½ÉˆÚ“ï¿½
             currentPosition.x -= moveSpeed * Time.deltaTime;
         }
 
-        // ˆÊ’u‚ğXV
+        // ï¿½Ê’uï¿½ï¿½ï¿½Xï¿½V
         transform.position = currentPosition;
 
-        // ¶‰E‚Ì‹«ŠE‚É’B‚µ‚½‚©ƒ`ƒFƒbƒN
+        // ï¿½ï¿½ï¿½Eï¿½Ì‹ï¿½ï¿½Eï¿½É’Bï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½`ï¿½Fï¿½bï¿½N
         if (transform.position.x <= limit_position_left)
         {
-            // ¶’[‚É’B‚µ‚½‚çA‰EŒü‚«‚ÉØ‚è‘Ö‚¦‚é
+            // ï¿½ï¿½ï¿½[ï¿½É’Bï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Aï¿½Eï¿½ï¿½ï¿½ï¿½ï¿½ÉØ‚ï¿½Ö‚ï¿½ï¿½ï¿½
             isMovingRight = true;
         }
         else if (transform.position.x >= limit_position_right)
         {
-            // ‰E’[‚É’B‚µ‚½‚çA¶Œü‚«‚ÉØ‚è‘Ö‚¦‚é
+            // ï¿½Eï¿½[ï¿½É’Bï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Aï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÉØ‚ï¿½Ö‚ï¿½ï¿½ï¿½
             isMovingRight = false;
+        }
+    }
+
+    void OntriggerEnter(Collider other){
+        if(other.gameObject.CompareTag("Enemy")){
+            if(isMovingRight == true){
+                isMovingRight = false;
+            }
+            else if(isMovingRight == false) {
+                isMovingRight = true;
+            }
         }
     }
 }

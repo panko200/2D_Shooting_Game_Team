@@ -44,6 +44,10 @@ GameObject:
   - component: {fileID: 5180198826758801325}
   - component: {fileID: 6156888206393235651}
   - component: {fileID: 5414741207387473750}
+  - component: {fileID: 3012971568440298332}
+  - component: {fileID: 3686575856079927391}
+  - component: {fileID: 342309412971678501}
+  - component: {fileID: 1807892230150601823}
   m_Layer: 0
   m_Name: ufo_0 (1)
   m_TagString: Enemy
@@ -201,3 +205,67 @@ MonoBehaviour:
   enemy_bullets: {fileID: 1531755630902663719, guid: cb8ae66a37833884c90b96fc8867b1df, type: 3}
   enemy_bullets_init_position: {fileID: 111314963208402318}
   enemy_fireRate: 1
+--- !u!114 &3012971568440298332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8502230468664250409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a6e15b056e19c34b945568919a9159c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  limit_position_left: 0
+  limit_position_right: 0
+  moveSpeed: 2
+  right_start: 0
+--- !u!114 &3686575856079927391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8502230468664250409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a6e15b056e19c34b945568919a9159c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  limit_position_left: 0
+  limit_position_right: 0
+  moveSpeed: 2
+  right_start: 0
+--- !u!114 &342309412971678501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8502230468664250409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a6e15b056e19c34b945568919a9159c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  limit_position_left: 0
+  limit_position_right: 0
+  moveSpeed: 2
+  right_start: 0
+--- !u!114 &1807892230150601823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8502230468664250409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a6e15b056e19c34b945568919a9159c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  limit_position_left: 0
+  limit_position_right: 0
+  moveSpeed: 2
+  right_start: 0
