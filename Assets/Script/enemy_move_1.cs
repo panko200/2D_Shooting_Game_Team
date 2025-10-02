@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class enemy_move_1 : MonoBehaviour
 {
@@ -54,14 +55,12 @@ public class enemy_move_1 : MonoBehaviour
         }
     }
 
-    void OntriggerEnter(Collider other){
-        if(other.gameObject.CompareTag("Enemy")){
-            if(isMovingRight == true){
-                isMovingRight = false;
-            }
-            else if(isMovingRight == false) {
-                isMovingRight = true;
-            }
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        // "Enemy"タグを持つオブジェクトとの衝突で、かつ方向転換が可能な場合のみ実行
+        if (other.gameObject.tag == "Enemy")
+        {
+            isMovingRight = !isMovingRight;
         }
     }
 }
