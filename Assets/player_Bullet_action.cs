@@ -20,12 +20,12 @@ public class player_Bullet_action : MonoBehaviour
         Destroy(gameObject);
     }
 
-    void OnCollisionEnter2D(Collision2D collision) 
-    { 
-        if (collision.gameObject.CompareTag("Enemy")) //‚à‚µA“G(ƒ^ƒO)‚Æ‚Ô‚Â‚©‚Á‚½‚ç
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.tag == "Enemy") //ï¿½ï¿½ï¿½ï¿½ï¿½Aï¿½G(ï¿½^ï¿½O)ï¿½Æ‚Ô‚Â‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         {
-            Destroy(collision.gameObject); //“G‚ğ”j‰ó
-            Destroy(gameObject); //’e‚ğ”j‰ó
+            Destroy(other.gameObject); //ï¿½Gï¿½ï¿½jï¿½ï¿½
+            Destroy(gameObject); //ï¿½eï¿½ï¿½jï¿½ï¿½
         }
     }
 }

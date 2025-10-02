@@ -4,18 +4,18 @@ public class player_shooting_bullet : MonoBehaviour
 {
 
 
-    public GameObject player_bullet; //’e‚ÌƒvƒŒƒnƒu
-    public Transform init_position; //”­ËˆÊ’u(‰ŠúˆÊ’u)
-    public float fireRate = 0.5f; //”­ËŠÔŠu
+    public GameObject player_bullet; //ï¿½eï¿½Ìƒvï¿½ï¿½ï¿½nï¿½u
+    public Transform init_position; //ï¿½ï¿½ï¿½ËˆÊ’u(ï¿½ï¿½ï¿½ï¿½ï¿½Ê’u)
+    public float fireRate = 0.5f; //ï¿½ï¿½ï¿½ËŠÔŠu
 
     private float nextFireTime = 0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Update()
     {
-        if (Input.GetKey(KeyCode.Z) && Time.time >= nextFireTime)
+        if ((Input.GetKey(KeyCode.RightShift) || Input.GetKey(KeyCode.LeftShift)) && Time.time >= nextFireTime)
         {
-            Debug.Log("Zkey");
+            Debug.Log("ShiftKey");
             player_shoot();
             nextFireTime = Time.time + fireRate;
         }
@@ -24,7 +24,7 @@ public class player_shooting_bullet : MonoBehaviour
     // Update is called once per frame
     void player_shoot()
     {
-        //’e‚ğ¶¬‚·‚é
+        //ï¿½eï¿½ğ¶ï¿½ï¿½ï¿½ï¿½ï¿½
         Instantiate(player_bullet, init_position.position, init_position.rotation);
     }
 }

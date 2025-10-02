@@ -6,35 +6,35 @@ public class player_move_script : MonoBehaviour
 
     void Update()
     {
-        // ˆÚ“®•ûŒü‚ğ•Û‘¶‚·‚é•Ï”‚ğ—pˆÓ‚·‚é
+        // ï¿½Ú“ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Û‘ï¿½ï¿½ï¿½ï¿½ï¿½Ïï¿½ï¿½ï¿½pï¿½Ó‚ï¿½ï¿½ï¿½
         Vector2 moveDirection = Vector2.zero;
 
-        // ãƒL[‚ª‰Ÿ‚³‚ê‚Ä‚¢‚½‚çAY•ûŒü‚É1‚ğ‰Á‚¦‚é
-        if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
+        // ï¿½ï¿½Lï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½ï¿½ï¿½AYï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        /*if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
         {
             moveDirection.y += 1;
-        }
+        }*/
 
-        // ‰ºƒL[‚ª‰Ÿ‚³‚ê‚Ä‚¢‚½‚çAY•ûŒü‚É-1‚ğ‰Á‚¦‚é
-        if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
+        // ï¿½ï¿½ï¿½Lï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½ï¿½ï¿½AYï¿½ï¿½ï¿½ï¿½ï¿½ï¿½-1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        /*if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
         {
             moveDirection.y -= 1;
-        }
+        }*/
 
-        // ¶ƒL[‚ª‰Ÿ‚³‚ê‚Ä‚¢‚½‚çAX•ûŒü‚É-1‚ğ‰Á‚¦‚é
+        // ï¿½ï¿½ï¿½Lï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½ï¿½ï¿½AXï¿½ï¿½ï¿½ï¿½ï¿½ï¿½-1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
         {
             moveDirection.x -= 1;
         }
 
-        // ‰EƒL[‚ª‰Ÿ‚³‚ê‚Ä‚¢‚½‚çAX•ûŒü‚É1‚ğ‰Á‚¦‚é
+        // ï¿½Eï¿½Lï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½ï¿½ï¿½ï¿½AXï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
         {
             moveDirection.x += 1;
         }
 
-        // moveDirection.normalized ‚ÅÎ‚ßˆÚ“®‚Å‚à‘¬‚³‚ª•Ï‚í‚ç‚È‚¢‚æ‚¤‚É‚·‚é
-        // ‚±‚ê‚ª‚È‚¢‚ÆÎ‚ßˆÚ“®‚¾‚¯–ñ1.4”{‘¬‚­‚È‚Á‚Ä‚µ‚Ü‚¤
+        // moveDirection.normalized ï¿½ÅÎ‚ßˆÚ“ï¿½ï¿½Å‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï‚ï¿½ï¿½È‚ï¿½ï¿½æ‚¤ï¿½É‚ï¿½ï¿½ï¿½
+        // ï¿½ï¿½ï¿½ê‚ªï¿½È‚ï¿½ï¿½ÆÎ‚ßˆÚ“ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½1.4ï¿½{ï¿½ï¿½ï¿½ï¿½ï¿½È‚ï¿½ï¿½Ä‚ï¿½ï¿½Ü‚ï¿½
         transform.Translate(moveDirection.normalized * player_move_speed * Time.deltaTime);
     }
 }

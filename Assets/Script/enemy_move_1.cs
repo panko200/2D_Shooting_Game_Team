@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 
 public class enemy_move_1 : MonoBehaviour
 {
@@ -10,16 +9,19 @@ public class enemy_move_1 : MonoBehaviour
     // �ړ����x
     public float moveSpeed = 2.0f;
 
-    // �ŏ��ɉE�����ɓ������ǂ���
-    public bool right_start;
-
     // ���݁A�E�����ɓ����Ă��邩�ǂ����̃t���O
     private bool isMovingRight;
 
     void Start()
     {
-        // right_start�̐ݒ�ɉ����ď�������������
-        isMovingRight = right_start;
+        int rightORleft = Random.Range(0, 2);
+        if (rightORleft == 0)
+        {
+            isMovingRight = true;
+        }
+        if (rightORleft == 1) {
+            isMovingRight = false;
+        }
     }
 
     void Update()
@@ -39,6 +41,11 @@ public class enemy_move_1 : MonoBehaviour
             currentPosition.x -= moveSpeed * Time.deltaTime;
         }
 
+        currentPosition.y -= moveSpeed * Time.deltaTime;
+        if (currentPosition.y <= -10f)
+        {
+            Destroy(gameObject);
+        }
         // �ʒu���X�V
         transform.position = currentPosition;
 
@@ -61,6 +68,11 @@ public class enemy_move_1 : MonoBehaviour
         if (other.gameObject.tag == "Enemy")
         {
             isMovingRight = !isMovingRight;
+        }
+        else if (other.gameObject.tag == "Player")
+        {
+            Destroy(other.gameObject);
+            Destroy(gameObject);
         }
     }
 }
