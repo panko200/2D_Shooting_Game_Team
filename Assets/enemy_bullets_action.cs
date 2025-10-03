@@ -20,12 +20,14 @@ public class enemy_bullets_action : MonoBehaviour
         Destroy(gameObject);
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnTriggerEnter2D(Collider2D other)
     {
-        if (collision.gameObject.CompareTag("Player")) //もし、プレイヤー(タグ)とぶつかったら
+        if (other.gameObject.CompareTag("Player"))
         {
-            Destroy(collision.gameObject); //敵を破壊
-            Destroy(gameObject); //弾を破壊
+            
+            Destroy(other.gameObject);
+            
+            Destroy(gameObject);
         }
     }
 }
