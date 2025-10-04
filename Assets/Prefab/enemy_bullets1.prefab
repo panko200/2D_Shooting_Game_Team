@@ -166,3 +166,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy_bullets_1_speed: 4
+  player: {fileID: 3760795920801244003, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}

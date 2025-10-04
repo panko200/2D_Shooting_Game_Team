@@ -4,7 +4,8 @@ using UnityEngine.UIElements.Experimental;
 
 public class enemy_summon : MonoBehaviour
 {
-    public GameObject ufo_0; //�e�̃v���n�u
+    public GameObject enemy; //�e�̃v���n�u
+    public GameObject boss;
     public Transform summon_init_position;
     public float SummonRate = 1.0f; //���ˊԊu
     private float nextSummonTime = 0f;
@@ -12,21 +13,27 @@ public class enemy_summon : MonoBehaviour
     public int minEnemy = 1;
     void Update()
     {
-        if (Time.time >= nextSummonTime)
+        if (Time.time >= nextSummonTime && Time.time < 30.0f)
         {
-            for (int value = 1; value <= Random.Range(minEnemy, maxEnemy); value++)
             {
-                float x = Random.Range(-10f, 10f);
-                ufo_summon(x);
+                for (int value = 1; value <= Random.Range(minEnemy, maxEnemy); value++)
+                {
+                    float x = Random.Range(-10f, 10f);
+                    enemy_summmon(enemy,x);
+                }
+                nextSummonTime = Time.time + SummonRate + Random.Range(-0.5f, 0.5f);
             }
-            nextSummonTime = Time.time + SummonRate + Random.Range(-0.5f,0.5f);
+        }
+        else if (Time.time == 30.0f)
+        {
+            enemy_summmon(boss,0.0f);
         }
     }
 
     // Update is called once per frame
-    void ufo_summon(float Xrandom)
+    void enemy_summmon(GameObject monsters, float Xrandom)
     {
         //�e�𐶐�����
-        Instantiate(ufo_0, new Vector3 (Xrandom,5.0f,0f), summon_init_position.rotation);
+        Instantiate(monsters, new Vector3 (Xrandom,5.0f,0f), summon_init_position.rotation);
     }
 }

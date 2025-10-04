@@ -1,10 +1,15 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class enemy_move_1 : MonoBehaviour
 {
     // �ړ��̐����ʒu�i���J�ϐ��j
     public float limit_position_left;
     public float limit_position_right;
+
+    public float muteki = gameGodscript.muteki;
+
+    public GameObject player;
 
     // �ړ����x
     public float moveSpeed = 2.0f;
@@ -19,7 +24,8 @@ public class enemy_move_1 : MonoBehaviour
         {
             isMovingRight = true;
         }
-        if (rightORleft == 1) {
+        if (rightORleft == 1)
+        {
             isMovingRight = false;
         }
     }
@@ -69,10 +75,30 @@ public class enemy_move_1 : MonoBehaviour
         {
             isMovingRight = !isMovingRight;
         }
-        else if (other.gameObject.tag == "Player")
+        else if (other.gameObject.CompareTag("Player") && muteki + 3.0f <= Time.time)
         {
-            Destroy(other.gameObject);
-            Destroy(gameObject);
+            {
+                Destroy(other.gameObject);
+                int breakzanki = gameGodscript.zanki;
+                breakzanki--;
+                if (breakzanki >= 0)
+                {
+                    hukkatsu(player);
+                    muteki = Time.time;
+                    gameGodscript.muteki = muteki;
+                }
+                else
+                {
+                    SceneManager.LoadScene("title");    //atode kaeru => gameover scene
+                }
+                gameGodscript.zanki = breakzanki;
+                Destroy(gameObject);
+            }
         }
+    }
+    
+    void hukkatsu(GameObject player)
+    {
+        Instantiate(player, new Vector3(0f,-3f,0f), new Quaternion(0f,0f,0f,0f));
     }
 }
