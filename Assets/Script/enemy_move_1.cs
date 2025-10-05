@@ -75,7 +75,7 @@ public class enemy_move_1 : MonoBehaviour
         {
             isMovingRight = !isMovingRight;
         }
-        else if (other.gameObject.CompareTag("Player") && muteki + 3.0f <= Time.time)
+        else if (other.gameObject.CompareTag("Player") && (muteki + 3.0f) <= Time.time)
         {
             {
                 Destroy(other.gameObject);

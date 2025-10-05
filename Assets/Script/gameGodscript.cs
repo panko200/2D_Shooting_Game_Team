@@ -9,6 +9,6 @@ public class gameGodscript : MonoBehaviour
     void Start()
     {
         zanki = 3; // zanki wo 3 ni simasu/残機を3にします
-        muteki = Time.time;
+        muteki = 0f;
     }
 }

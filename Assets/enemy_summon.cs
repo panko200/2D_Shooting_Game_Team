@@ -11,6 +11,7 @@ public class enemy_summon : MonoBehaviour
     private float nextSummonTime = 0f;
     public int maxEnemy = 5;
     public int minEnemy = 1;
+    private bool boss_summon = false;
     void Update()
     {
         if (Time.time >= nextSummonTime && Time.time < 30.0f)
@@ -19,14 +20,15 @@ public class enemy_summon : MonoBehaviour
                 for (int value = 1; value <= Random.Range(minEnemy, maxEnemy); value++)
                 {
                     float x = Random.Range(-10f, 10f);
-                    enemy_summmon(enemy,x);
+                    enemy_summmon(enemy, x);
                 }
                 nextSummonTime = Time.time + SummonRate + Random.Range(-0.5f, 0.5f);
             }
         }
-        else if (Time.time == 30.0f)
+        else if (Time.time >= 30.0f && boss_summon == false)
         {
-            enemy_summmon(boss,0.0f);
+            enemy_summmon(boss, 0.0f);
+            boss_summon = true;
         }
     }
 

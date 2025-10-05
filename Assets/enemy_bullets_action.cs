@@ -6,7 +6,6 @@ public class enemy_bullets_action : MonoBehaviour
 {
     public float enemy_bullets_1_speed = 4f;
     public GameObject player;
-    private float muteki = gameGodscript.muteki;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -24,25 +23,24 @@ public class enemy_bullets_action : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Player") && muteki + 3.0f <= Time.time)
+        float mutekitime = gameGodscript.muteki;
+        if (other.gameObject.CompareTag("Player") && (mutekitime + 3.0f) <= Time.time)
         {
+            Destroy(other.gameObject);
+            int breakzanki = gameGodscript.zanki;
+            breakzanki--;
+            if (breakzanki >= 0)
             {
-                Destroy(other.gameObject);
-                int breakzanki = gameGodscript.zanki;
-                breakzanki--;
-                if (breakzanki >= 0)
-                {
-                    hukkatsu(player);
-                    muteki = Time.time;
-                    gameGodscript.muteki = muteki;
-                }
-                else
-                {
-                    SceneManager.LoadScene("title");    //atode kaeru => gameover scene
-                }
-                gameGodscript.zanki = breakzanki;
-                Destroy(gameObject);
+                hukkatsu(player);
+                mutekitime = Time.time;
+                gameGodscript.muteki = mutekitime;
             }
+            else
+            {
+                SceneManager.LoadScene("title");    //atode kaeru => gameover scene
+            }
+            gameGodscript.zanki = breakzanki;
+            Destroy(gameObject);
         }
     }
 
