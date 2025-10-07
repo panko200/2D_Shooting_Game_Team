@@ -10,16 +10,16 @@ public class player_move_script : MonoBehaviour
         Vector2 moveDirection = Vector2.zero;
 
         // ��L�[��������Ă�����AY������1��������
-        /*if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
+        if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
         {
             moveDirection.y += 1;
-        }*/
+        }
 
         // ���L�[��������Ă�����AY������-1��������
-        /*if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
+        if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
         {
             moveDirection.y -= 1;
-        }*/
+        }
 
         // ���L�[��������Ă�����AX������-1��������
         if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))

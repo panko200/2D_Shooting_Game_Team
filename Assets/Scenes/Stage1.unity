@@ -149,6 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   zanki_text: {fileID: 1586172228}
+  muteki_text: {fileID: 0}
 --- !u!4 &312246536
 Transform:
   m_ObjectHideFlags: 0
@@ -678,6 +679,10 @@ PrefabInstance:
     - target: {fileID: 3760795920801244003, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
       propertyPath: m_Name
       value: player
+      objectReference: {fileID: 0}
+    - target: {fileID: 5888628137149391982, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6031040482266374073, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
       propertyPath: m_LocalPosition.x
