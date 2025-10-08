@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class boss_move : MonoBehaviour
 {
@@ -18,8 +19,15 @@ public class boss_move : MonoBehaviour
 
     public static int HP = 30;
 
+    [SerializeField]
+    private Slider bossbar;
+
     void Start()
     {
+        //hp setting
+        bossbar.maxValue = HP;
+        bossbar.value = HP;
+        //RightLeft Random
         int rightORleft = Random.Range(0, 2);
         if (rightORleft == 0)
         {
@@ -35,6 +43,8 @@ public class boss_move : MonoBehaviour
     {
         // ���݂̈ʒu���擾
         Vector3 currentPosition = transform.position;
+
+        bossbar.value = HP;
 
         // X���̈ړ�����������
         if (isMovingRight)

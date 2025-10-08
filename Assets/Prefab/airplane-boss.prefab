@@ -220,7 +220,7 @@ MonoBehaviour:
   limit_position_left: -10
   limit_position_right: 10
   muteki: 0
-  player: {fileID: 0}
+  player: {fileID: 3760795920801244003, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
   moveSpeed: 4
 --- !u!1 &7166269306908749390
 GameObject:

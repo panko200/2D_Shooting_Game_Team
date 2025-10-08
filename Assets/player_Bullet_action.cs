@@ -1,6 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class player_Bullet_action : MonoBehaviour
 {
@@ -28,6 +29,9 @@ public class player_Bullet_action : MonoBehaviour
         {
             Destroy(other.gameObject); //�G��j��
             Destroy(gameObject); //�e��j��
+            int scores = gameGodscript.score;
+            scores += 20;
+            gameGodscript.score = scores;
         }
         else if (other.gameObject.tag == "boss")
         {
@@ -39,6 +43,9 @@ public class player_Bullet_action : MonoBehaviour
                 int scene_number = gameGodscript.scene;
                 scene_number++;
                 gameGodscript.scene = scene_number;
+                int scores = gameGodscript.score;
+                scores += 1000;
+                gameGodscript.score = scores;
                 Destroy(other.gameObject);
                 SceneManager.LoadScene("loading");
             }
