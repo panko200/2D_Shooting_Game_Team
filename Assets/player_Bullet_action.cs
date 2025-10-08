@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class player_Bullet_action : MonoBehaviour
 {
@@ -26,6 +28,21 @@ public class player_Bullet_action : MonoBehaviour
         {
             Destroy(other.gameObject); //�G��j��
             Destroy(gameObject); //�e��j��
+        }
+        else if (other.gameObject.tag == "boss")
+        {
+            int boss_hp = boss_move.HP;
+            boss_hp--;
+            boss_move.HP = boss_hp;
+            if (boss_move.HP <= 0)
+            {
+                int scene_number = gameGodscript.scene;
+                scene_number++;
+                gameGodscript.scene = scene_number;
+                Destroy(other.gameObject);
+                SceneManager.LoadScene("loading");
+            }
+            Destroy(gameObject);
         }
     }
 }

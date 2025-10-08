@@ -14,9 +14,10 @@ GameObject:
   - component: {fileID: 296424949827329338}
   - component: {fileID: -2402641634059281062}
   - component: {fileID: -3031113385262707506}
+  - component: {fileID: 1352736776490893604}
   m_Layer: 0
   m_Name: ufo-boss_0
-  m_TagString: Enemy
+  m_TagString: boss
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -99,7 +100,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 391444600522709422}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a6e15b056e19c34b945568919a9159c, type: 3}
   m_Name: 
@@ -188,6 +189,23 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: -0.005}
   m_Size: {x: 0.16, y: 0.14}
   m_Direction: 1
+--- !u!114 &1352736776490893604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391444600522709422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c1a6abc378cef64da0f1d1ed775aafb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  limit_position_left: -10
+  limit_position_right: 10
+  muteki: 0
+  player: {fileID: 0}
+  moveSpeed: 2
 --- !u!1 &7166269306908749390
 GameObject:
   m_ObjectHideFlags: 0

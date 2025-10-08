@@ -14,9 +14,10 @@ GameObject:
   - component: {fileID: 296424949827329338}
   - component: {fileID: -2402641634059281062}
   - component: {fileID: 1915193061177210213}
+  - component: {fileID: 965889719527832077}
   m_Layer: 0
   m_Name: airplane-boss
-  m_TagString: Enemy
+  m_TagString: boss
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -99,16 +100,16 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 391444600522709422}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a6e15b056e19c34b945568919a9159c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  limit_position_left: -10
-  limit_position_right: 10
+  limit_position_left: 0
+  limit_position_right: 0
   muteki: 0
-  player: {fileID: 3760795920801244003, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
-  moveSpeed: 4
+  player: {fileID: 0}
+  moveSpeed: 2
 --- !u!114 &296424949827329338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204,6 +205,23 @@ PolygonCollider2D:
       - {x: 0.01, y: -0.04}
       - {x: 0.07, y: 0.07}
   m_UseDelaunayMesh: 0
+--- !u!114 &965889719527832077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391444600522709422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c1a6abc378cef64da0f1d1ed775aafb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  limit_position_left: -10
+  limit_position_right: 10
+  muteki: 0
+  player: {fileID: 0}
+  moveSpeed: 4
 --- !u!1 &7166269306908749390
 GameObject:
   m_ObjectHideFlags: 0

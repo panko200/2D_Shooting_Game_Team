@@ -14,12 +14,8 @@ public class loading : MonoBehaviour
     private IEnumerator LoadStageAfterDelay(float delayTime)
     {
         Debug.Log("ローディング画面での待機を開始します。");
-
         yield return new WaitForSeconds(delayTime);
-
-        Debug.Log("待機終了。Stage1へ遷移します。");
-
         // Stage1へ遷移
-        SceneManager.LoadScene("Stage1");
+        SceneManager.LoadScene($"Stage{gameGodscript.scene}");
     }
 }
