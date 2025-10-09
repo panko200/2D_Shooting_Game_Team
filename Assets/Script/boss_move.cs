@@ -109,6 +109,11 @@ public class boss_move : MonoBehaviour
                 Destroy(gameObject);
             }
         }
+        else if (other.gameObject.tag == "playerBullet")
+        {
+            HP--;
+            bossbar.value = HP;
+        }
     }
     
     void hukkatsu(GameObject player)
