@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.SocialPlatforms;
 using UnityEngine.UI;
 using UnityEngine.UIElements.Experimental;
 
@@ -14,10 +15,12 @@ public class enemy_summon : MonoBehaviour
     public int minEnemy = 1;
     private bool boss_summon = false;
 
+    private float Times = loading.timing;
+
     public Slider slider;
     void Update()
     {
-        if (Time.time >= nextSummonTime && Time.time < 30.0f)
+        if ((Time.time - Times) >= nextSummonTime && (Time.time - Times) < 30.0f)
         {
             slider.gameObject.SetActive(false);
             for (int value = 1; value <= Random.Range(minEnemy, maxEnemy); value++)
@@ -25,15 +28,19 @@ public class enemy_summon : MonoBehaviour
                 float x = Random.Range(-10f, 10f);
                 enemy_summmon(enemy, x);
             }
-            nextSummonTime = Time.time + SummonRate + Random.Range(-0.5f, 0.5f);
+            nextSummonTime = Time.time - Times + SummonRate + Random.Range(-0.5f, 0.5f);
         }
-        else if (Time.time >= 30.0f && boss_summon == false)
+        else if ((Time.time - Times) >= 30.0f && boss_summon == false)
         {
-            slider.gameObject.SetActive(true);
             enemy_summmon(boss, 0.0f);
             slider.maxValue = boss_move.HP;
             slider.value = boss_move.HP;
             boss_summon = true;
+            slider.gameObject.SetActive(true);
+        }
+        else if(boss_summon == true)
+        {
+            slider.value = boss_move.HP;
         }
     }
 
