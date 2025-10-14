@@ -1,3 +1,4 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,7 +9,7 @@ public class player_Bullet_action : MonoBehaviour
 
 
     public float player_bullet_speed = 4f;
-
+    public GameObject[] card;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,6 +28,12 @@ public class player_Bullet_action : MonoBehaviour
     {
         if (other.gameObject.tag == "Enemy") //�����A�G(�^�O)�ƂԂ�������
         {
+            float random = UnityEngine.Random.Range(0f, 1.0f);
+            if(random >= 0.2f)
+            {
+                int cardRandom = UnityEngine.Random.Range(0,card.Length);
+                card_summon(other.gameObject, card[cardRandom]);
+            }
             Destroy(other.gameObject); //�G��j��
             Destroy(gameObject); //�e��j��
             int scores = gameGodscript.score;
@@ -48,5 +55,11 @@ public class player_Bullet_action : MonoBehaviour
             }
             Destroy(gameObject);
         }
+    }
+
+    void card_summon(GameObject enemy, GameObject card)
+    {
+        //�e�𐶐�����
+        Instantiate(card, enemy.transform.position, enemy.transform.rotation);
     }
 }

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using NUnit.Framework;
 using UnityEngine;
 
 public class player_move_script : MonoBehaviour
@@ -36,5 +38,24 @@ public class player_move_script : MonoBehaviour
         // moveDirection.normalized �Ŏ΂߈ړ��ł��������ς��Ȃ��悤�ɂ���
         // ���ꂪ�Ȃ��Ǝ΂߈ړ�������1.4�{�����Ȃ��Ă��܂�
         transform.Translate(moveDirection.normalized * player_move_speed * Time.deltaTime);
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if(other.gameObject.tag == "word")
+        {
+            for (char i='a'; i <= 'z'; i++)
+            {
+                string cardName = i.ToString();
+                if (other.gameObject.name == cardName)
+                {
+                    List<string> cards = gameGodscript.card;
+                    cards.Add(cardName);
+                    gameGodscript.card = cards;
+                    Destroy(other.gameObject);
+                    return;
+                }
+            }
+        }
     }
 }

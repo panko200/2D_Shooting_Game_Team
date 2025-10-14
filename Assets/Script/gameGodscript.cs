@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Mono.Cecil.Cil;
 using UnityEngine;
 
 public class gameGodscript : MonoBehaviour
@@ -6,6 +8,7 @@ public class gameGodscript : MonoBehaviour
     public static float muteki;
     public static int scene;
     public static int score;
+    public static List<string> card;
     public static gameGodscript Instance { get; private set; }
     void Start()
     {
@@ -13,5 +16,6 @@ public class gameGodscript : MonoBehaviour
         muteki = 0f;
         scene = 1;
         score = 0;
+        card = new List<string>();
     }
 }

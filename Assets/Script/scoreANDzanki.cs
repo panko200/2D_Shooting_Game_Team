@@ -6,6 +6,7 @@ public class scoreANDzanki : MonoBehaviour
 {
     public Text zanki_text;
     public Text score_text;
+    public Text card_text;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     // Update is called once per frame
@@ -13,5 +14,6 @@ public class scoreANDzanki : MonoBehaviour
     {
         zanki_text.text = string.Format("残り残機 {0}/3\n", gameGodscript.zanki);
         score_text.text = string.Format("スコア：{0}", gameGodscript.score);
+        card_text.text = string.Format("{0}", gameGodscript.card);
     }
 }
