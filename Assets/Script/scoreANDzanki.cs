@@ -14,6 +14,6 @@ public class scoreANDzanki : MonoBehaviour
     {
         zanki_text.text = string.Format("残り残機 {0}/3\n", gameGodscript.zanki);
         score_text.text = string.Format("スコア：{0}", gameGodscript.score);
-        card_text.text = string.Join(",", gameGodscript.card);
+        card_text.text = string.Join(" ", gameGodscript.card);
     }
 }

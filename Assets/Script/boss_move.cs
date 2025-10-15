@@ -17,7 +17,7 @@ public class boss_move : MonoBehaviour
     // ���݁A�E�����ɓ����Ă��邩�ǂ����̃t���O
     private bool isMovingRight;
 
-    public static int HP = 30;
+    public static int HP;
 
     [SerializeField]
     private Slider bossbar;

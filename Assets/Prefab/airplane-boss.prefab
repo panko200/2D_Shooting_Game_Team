@@ -222,6 +222,7 @@ MonoBehaviour:
   muteki: 0
   player: {fileID: 3760795920801244003, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
   moveSpeed: 4
+  bossbar: {fileID: 8392424716465849202, guid: 066c2fe79ebfc1646b9b814ec8b6dd91, type: 3}
 --- !u!1 &7166269306908749390
 GameObject:
   m_ObjectHideFlags: 0

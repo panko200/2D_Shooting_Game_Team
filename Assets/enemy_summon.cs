@@ -33,6 +33,21 @@ public class enemy_summon : MonoBehaviour
         else if ((Time.time - Times) >= 30.0f && boss_summon == false)
         {
             enemy_summmon(boss, 0.0f);
+            if (gameGodscript.scene == 1)
+            {
+                int hitpoint = 30;
+                boss_move.HP = hitpoint;
+            }
+            else if (gameGodscript.scene == 2)
+            {
+                int hitpoint = 50;
+                boss_move.HP = hitpoint;
+            }
+            else if (gameGodscript.scene == 3)
+            {
+                int hitpoint = 100;
+                boss_move.HP = hitpoint;
+            }
             slider.maxValue = boss_move.HP;
             slider.value = boss_move.HP;
             boss_summon = true;

@@ -105,6 +105,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player_move_speed: 5
+  barrier: {fileID: 6826608886448343610, guid: 6eb1b38969895884eafe66ba70a87d0e, type: 3}
+  bullet: {fileID: 0}
 --- !u!50 &1175781562678541663
 Rigidbody2D:
   serializedVersion: 5

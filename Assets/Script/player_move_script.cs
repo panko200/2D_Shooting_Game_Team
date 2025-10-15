@@ -1,10 +1,14 @@
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class player_move_script : MonoBehaviour
 {
     public float player_move_speed = 5.0f;
+
+    public GameObject barrier;
+    public GameObject bullet;
 
     void Update()
     {
@@ -39,13 +43,13 @@ public class player_move_script : MonoBehaviour
         // ���ꂪ�Ȃ��Ǝ΂߈ړ�������1.4�{�����Ȃ��Ă��܂�
         transform.Translate(moveDirection.normalized * player_move_speed * Time.deltaTime);
 
-        if (Input.GetKey(KeyCode.Q))
+        if (Input.GetKey(KeyCode.Q))    //cardAction
         {
-            if (card_action("B", "O", "M", "B", ""))
+            if (card_action("B", "O", "M", "B", ""))    //BOMB action
             {
                 GameObject[] objs = GameObject.FindGameObjectsWithTag("Enemy");
                 GameObject obj = GameObject.FindWithTag("boss");
-                for (int i = 0; i <= objs.Length; i++)
+                for (int i = 0; i < objs.Length; i++)
                 {
                     Destroy(objs[i]);
                 }
@@ -55,7 +59,31 @@ public class player_move_script : MonoBehaviour
                     hp -= 30;
                     boss_move.HP = hp;
                 }
-
+            }
+            else if (card_action("G", "U", "A", "R", "D"))  //GUARD action
+            {
+                Instantiate(barrier, gameObject.transform.position, gameObject.transform.rotation);
+            }
+            else if (card_action("L", "I", "F", "E", ""))   //LIFE action
+            {
+                int life = gameGodscript.zanki;
+                life += 2;
+                gameGodscript.zanki = life;
+            }
+            else if (card_action("S", "K", "I", "P", ""))   //SKIP action
+            {
+                int skip_scene = gameGodscript.scene;
+                skip_scene++;
+                gameGodscript.scene = skip_scene;
+                SceneManager.LoadScene("loading");
+            }
+            else if (card_action("S", "P", "E", "E", "D"))  //SPEED action
+            {
+                player_move_speed += 1.0f;
+            }
+            else if (card_action("F", "I", "R", "E", ""))   //FIRE action
+            {
+                Instantiate(gameObject, gameObject.transform.position, gameObject.transform.rotation);
             }
         }
         // card removed by key
