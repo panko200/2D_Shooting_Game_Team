@@ -41,7 +41,7 @@ public class player_move_script : MonoBehaviour
 
         if (Input.GetKey(KeyCode.Q))
         {
-            if (card_action("B","O","M","B",""))
+            if (card_action("B", "O", "M", "B", ""))
             {
                 GameObject[] objs = GameObject.FindGameObjectsWithTag("Enemy");
                 GameObject obj = GameObject.FindWithTag("boss");
@@ -58,6 +58,44 @@ public class player_move_script : MonoBehaviour
 
             }
         }
+        // card removed by key
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            List<string> card_rm_list = gameGodscript.card;
+            card_rm_list.RemoveAt(0);
+            gameGodscript.card = card_rm_list;
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            List<string> card_rm_list = gameGodscript.card;
+            card_rm_list.RemoveAt(1);
+            gameGodscript.card = card_rm_list;
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            List<string> card_rm_list = gameGodscript.card;
+            card_rm_list.RemoveAt(2);
+            gameGodscript.card = card_rm_list;
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            List<string> card_rm_list = gameGodscript.card;
+            card_rm_list.RemoveAt(3);
+            gameGodscript.card = card_rm_list;
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha5))
+        {
+            List<string> card_rm_list = gameGodscript.card;
+            card_rm_list.RemoveAt(4);
+            gameGodscript.card = card_rm_list;
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha6))
+        {
+            List<string> card_rm_list = gameGodscript.card;
+            card_rm_list.RemoveAt(5);
+            gameGodscript.card = card_rm_list;
+        }
+        
     }
 
     void OnTriggerEnter2D(Collider2D other)
