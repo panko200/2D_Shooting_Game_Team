@@ -38,11 +38,31 @@ public class player_move_script : MonoBehaviour
         // moveDirection.normalized �Ŏ΂߈ړ��ł��������ς��Ȃ��悤�ɂ���
         // ���ꂪ�Ȃ��Ǝ΂߈ړ�������1.4�{�����Ȃ��Ă��܂�
         transform.Translate(moveDirection.normalized * player_move_speed * Time.deltaTime);
+
+        if (Input.GetKey(KeyCode.Q))
+        {
+            if (card_action("B","O","M","B",""))
+            {
+                GameObject[] objs = GameObject.FindGameObjectsWithTag("Enemy");
+                GameObject obj = GameObject.FindWithTag("boss");
+                for (int i = 0; i <= objs.Length; i++)
+                {
+                    Destroy(objs[i]);
+                }
+                if (obj)
+                {
+                    int hp = boss_move.HP;
+                    hp -= 30;
+                    boss_move.HP = hp;
+                }
+
+            }
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if(other.gameObject.tag == "word")
+        if (other.gameObject.tag == "word" && gameGodscript.card.Count <= 5)
         {
             string cardName = other.gameObject.name;
             cardName = cardName.Replace("(Clone)", "");
@@ -51,5 +71,33 @@ public class player_move_script : MonoBehaviour
             gameGodscript.card = cards;
             Destroy(other.gameObject);
         }
+    }
+    
+    bool card_action(string a,string b, string c, string d, string e)
+    {
+        List<string> mycard = gameGodscript.card;
+        if (mycard.Contains(a))
+        {
+            if (mycard.Contains(b))
+            {
+                if (mycard.Contains(c))
+                {
+                    if (mycard.Contains(d))
+                    {
+                        if (mycard.Contains(e))
+                        {
+                            mycard.Remove(a);
+                            mycard.Remove(b);
+                            mycard.Remove(c);
+                            mycard.Remove(d);
+                            mycard.Remove(e);
+                            gameGodscript.card = mycard;
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
     }
 }
