@@ -44,18 +44,12 @@ public class player_move_script : MonoBehaviour
     {
         if(other.gameObject.tag == "word")
         {
-            for (char i='a'; i <= 'z'; i++)
-            {
-                string cardName = i.ToString();
-                if (other.gameObject.name == cardName)
-                {
-                    List<string> cards = gameGodscript.card;
-                    cards.Add(cardName);
-                    gameGodscript.card = cards;
-                    Destroy(other.gameObject);
-                    return;
-                }
-            }
+            string cardName = other.gameObject.name;
+            cardName = cardName.Replace("(Clone)", "");
+            List<string> cards = gameGodscript.card;
+            cards.Add(cardName);
+            gameGodscript.card = cards;
+            Destroy(other.gameObject);
         }
     }
 }

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4954871087146653237}
   - component: {fileID: -6365382311403030123}
   m_Layer: 0
-  m_Name: J_0
+  m_Name: J
   m_TagString: word
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
