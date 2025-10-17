@@ -233,6 +233,7 @@ GameObject:
   m_Component:
   - component: {fileID: 330528676}
   - component: {fileID: 330528675}
+  - component: {fileID: 330528677}
   m_Layer: 0
   m_Name: background
   m_TagString: Untagged
@@ -304,12 +305,26 @@ Transform:
   m_GameObject: {fileID: 330528674}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0462, y: 0.0213, z: 0}
-  m_LocalScale: {x: 2.4325085, y: 1.6916816, z: 1}
+  m_LocalPosition: {x: 0, y: -12, z: 10}
+  m_LocalScale: {x: 2.4325085, y: 5.8513575, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &330528677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330528674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43def482805aa4f45bdab1fe1d65651a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 1
+  Yposition: 12
 --- !u!1 &752948178
 GameObject:
   m_ObjectHideFlags: 0
