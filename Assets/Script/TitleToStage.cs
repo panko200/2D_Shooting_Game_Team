@@ -5,6 +5,6 @@ public class TitleToStage : MonoBehaviour
 {
     public void ChangeScene()
     {
-        SceneManager.LoadScene("loading");
+        SceneManager.LoadScene("load1");
     }
 }

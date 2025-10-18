@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,7 +7,7 @@ public class scoreANDzanki : MonoBehaviour
 {
     public Text zanki_text;
     public Text score_text;
-    public Text card_text;
+    public TextMeshProUGUI card_text;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     // Update is called once per frame
