@@ -2,15 +2,15 @@ using UnityEngine;
 
 public class enemy_bullet : MonoBehaviour
 {
-
-    public float bullet_speed = 8f;  //’e‚Ì‘¬“x
+    public GameObject shine_bomb;
+    public float bullet_speed = 8f;  //å¼¾ã®ç§»å‹•é€Ÿåº¦
 
     void Update()
     {
         transform.Translate(Vector2.up * bullet_speed * Time.deltaTime);
         if (transform.position.y < -10f)
         {
-            Destroy(gameObject); //‰æ–ÊŠO‚Éo‚½‚ç’e‚ğ”j‰ó
+            Destroy(gameObject); //ï¿½ï¿½ÊŠOï¿½Éoï¿½ï¿½ï¿½ï¿½eï¿½ï¿½jï¿½ï¿½
         }
     }
 
@@ -18,8 +18,9 @@ public class enemy_bullet : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            //c‹@Œ¸‚ç‚µ‚½‚¢I
-            Destroy(gameObject); //’e‚ğ”j‰ó
+            //ï¿½cï¿½@ï¿½ï¿½ï¿½ç‚µï¿½ï¿½ï¿½ï¿½ï¿½I
+            Instantiate(shine_bomb, transform.position, transform.rotation);
+            Destroy(gameObject); //ï¿½eï¿½ï¿½jï¿½ï¿½
         }
     }
 }

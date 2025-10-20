@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7358272462907062203}
   - component: {fileID: 5225627553239233477}
-  - component: {fileID: 1236516804696369537}
   - component: {fileID: 296424949827329338}
   - component: {fileID: -2402641634059281062}
   - component: {fileID: 1915193061177210213}
@@ -93,23 +92,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &1236516804696369537
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 391444600522709422}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a6e15b056e19c34b945568919a9159c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  limit_position_left: 0
-  limit_position_right: 0
-  muteki: 0
-  player: {fileID: 0}
-  moveSpeed: 2
 --- !u!114 &296424949827329338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,6 +204,7 @@ MonoBehaviour:
   muteki: 0
   player: {fileID: 3760795920801244003, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
   moveSpeed: 4
+  shine_bomb: {fileID: 8287802804883300327, guid: 533ec7100e75e034989535d357f40aef, type: 3}
   bossbar: {fileID: 8392424716465849202, guid: 066c2fe79ebfc1646b9b814ec8b6dd91, type: 3}
 --- !u!1 &7166269306908749390
 GameObject:

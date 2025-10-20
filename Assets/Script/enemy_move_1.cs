@@ -10,6 +10,7 @@ public class enemy_move_1 : MonoBehaviour
     public float muteki = gameGodscript.muteki;
 
     public GameObject player;
+    public GameObject shine_bomb;
 
     // �ړ����x
     public float moveSpeed = 2.0f;
@@ -78,6 +79,7 @@ public class enemy_move_1 : MonoBehaviour
         else if (other.gameObject.CompareTag("Player") && (muteki + 3.0f) <= Time.time)
         {
             {
+                Instantiate(shine_bomb, transform.position, transform.rotation);
                 Destroy(other.gameObject);
                 int breakzanki = gameGodscript.zanki;
                 breakzanki--;

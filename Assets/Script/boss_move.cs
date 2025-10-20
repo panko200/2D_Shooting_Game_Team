@@ -18,6 +18,7 @@ public class boss_move : MonoBehaviour
     private bool isMovingRight;
 
     public static int HP;
+    public GameObject shine_bomb;
 
     [SerializeField]
     private Slider bossbar;
@@ -92,6 +93,7 @@ public class boss_move : MonoBehaviour
         else if (other.gameObject.CompareTag("Player") && (muteki + 3.0f) <= Time.time)
         {
             {
+                Instantiate(shine_bomb, transform.position, transform.rotation);
                 Destroy(other.gameObject);
                 int breakzanki = gameGodscript.zanki;
                 breakzanki--;
@@ -106,7 +108,6 @@ public class boss_move : MonoBehaviour
                     SceneManager.LoadScene("title");    //atode kaeru => gameover scene
                 }
                 gameGodscript.zanki = breakzanki;
-                Destroy(gameObject);
             }
         }
         else if (other.gameObject.tag == "playerBullet")

@@ -129,6 +129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cb08c2ec246c014dbfb21fb8f051db6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shine_bomb: {fileID: 8287802804883300327, guid: 533ec7100e75e034989535d357f40aef, type: 3}
   player_bullet_speed: 10
   card:
   - {fileID: 8568758040352035753, guid: a1263fe8ca47052449351712bb1ec164, type: 3}

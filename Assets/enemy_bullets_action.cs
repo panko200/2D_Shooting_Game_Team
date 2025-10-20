@@ -6,6 +6,7 @@ public class enemy_bullets_action : MonoBehaviour
 {
     public float enemy_bullets_1_speed = 4f;
     public GameObject player;
+    public GameObject shine_bomb;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,6 +27,7 @@ public class enemy_bullets_action : MonoBehaviour
         float mutekitime = gameGodscript.muteki;
         if (other.gameObject.CompareTag("Player") && (mutekitime + 3.0f) <= Time.time)
         {
+            Instantiate(shine_bomb, transform.position, transform.rotation);
             Destroy(other.gameObject);
             int breakzanki = gameGodscript.zanki;
             breakzanki--;
