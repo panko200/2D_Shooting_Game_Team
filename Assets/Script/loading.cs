@@ -10,7 +10,7 @@ public class loading : MonoBehaviour
     {
         // シーンロード直後に待機処理を開始する
         timing = Time.time;
-        StartCoroutine(LoadStageAfterDelay(2.5f));
+        StartCoroutine(LoadStageAfterDelay(1.5f));
     }
 
     private IEnumerator LoadStageAfterDelay(float delayTime)

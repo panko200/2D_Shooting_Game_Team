@@ -184,7 +184,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player_bullet: {fileID: 4146682020460342476, guid: bbcfc3495045e7a4da2f6e511c0019a8, type: 3}
   init_position: {fileID: 5888628137149391982}
-  fireRate: 0.1
+  fireRate: 0.3
 --- !u!1 &5192533536215192873
 GameObject:
   m_ObjectHideFlags: 0

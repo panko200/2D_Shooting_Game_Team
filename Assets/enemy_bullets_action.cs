@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,12 +9,18 @@ public class enemy_bullets_action : MonoBehaviour
     public GameObject player;
     public GameObject shine_bomb;
 
+    public AudioClip hitsound;
+    public AudioClip shotsound;
+    public AudioClip killsound;
+    private AudioSource audioSource;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
         rb.linearVelocity = -(transform.up * enemy_bullets_1_speed);
-
+        audioSource = GetComponent<AudioSource>();
+        audioSource.PlayOneShot(shotsound);
     }
 
     // Update is called once per frame
@@ -39,8 +46,10 @@ public class enemy_bullets_action : MonoBehaviour
             }
             else
             {
-                SceneManager.LoadScene("title");    //atode kaeru => gameover scene
+                StartCoroutine(LoadGameOverAfterDelay(1.5f));
+                audioSource.PlayOneShot(killsound);    //atode kaeru => gameover scene
             }
+            audioSource.PlayOneShot(hitsound);
             gameGodscript.zanki = breakzanki;
             Destroy(gameObject);
         }
@@ -48,6 +57,13 @@ public class enemy_bullets_action : MonoBehaviour
 
     void hukkatsu(GameObject player)
     {
-        Instantiate(player, new Vector3(0f,-3f,0f), new Quaternion(0f,0f,0f,0f));
+        Instantiate(player, new Vector3(0f, -3f, 0f), new Quaternion(0f, 0f, 0f, 0f));
+    }
+    
+    private IEnumerator LoadGameOverAfterDelay(float delayTime)
+    {
+        yield return new WaitForSeconds(delayTime);
+        // GameOverシーンへ遷移
+        SceneManager.LoadScene("title");
     }
 }

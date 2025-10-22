@@ -11,12 +11,18 @@ public class player_Bullet_action : MonoBehaviour
     public GameObject shine_bomb;
     public float player_bullet_speed = 4f;
     public GameObject[] card;
+
+    public AudioClip hitsound;
+    public AudioClip shotsound;
+    public AudioClip bosshitsound;
+    private AudioSource audioSource;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
         rb.linearVelocity = transform.up * player_bullet_speed;
-
+        audioSource = GetComponent<AudioSource>();
+        audioSource.PlayOneShot(shotsound);
     }
 
     // Update is called once per frame
@@ -30,6 +36,7 @@ public class player_Bullet_action : MonoBehaviour
         if (other.gameObject.tag == "Enemy") //�����A�G(�^�O)�ƂԂ�������
         {
             float random = UnityEngine.Random.Range(0f, 1.0f);
+            audioSource.PlayOneShot(hitsound);
             if (random >= 0.2f)
             {
                 int cardRandom = UnityEngine.Random.Range(0, card.Length);
@@ -39,8 +46,10 @@ public class player_Bullet_action : MonoBehaviour
             Destroy(other.gameObject); //�G��j��
             Destroy(gameObject); //�e��j��
             int scores = gameGodscript.score;
-            scores += 20;
+            int scene_number = gameGodscript.scene;
+            scores += scene_number * 20;
             gameGodscript.score = scores;
+            
         }
         else if (other.gameObject.tag == "boss")
         {
@@ -50,11 +59,13 @@ public class player_Bullet_action : MonoBehaviour
                 scene_number++;
                 gameGodscript.scene = scene_number;
                 int scores = gameGodscript.score;
-                scores += 1000;
+                scores += scene_number * 1000;
                 gameGodscript.score = scores;
                 Destroy(other.gameObject);
                 SceneManager.LoadScene($"load{gameGodscript.scene}");
+                audioSource.PlayOneShot(bosshitsound);
             }
+            else audioSource.PlayOneShot(hitsound);
             Destroy(gameObject);
         }
     }
