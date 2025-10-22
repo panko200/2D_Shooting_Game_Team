@@ -17,5 +17,6 @@ public class gameGodscript : MonoBehaviour
         scene = 1;
         score = 0;
         card = new List<string>();
+        DontDestroyOnLoad(gameObject);
     }
 }
