@@ -12,6 +12,7 @@ public class enemy_bullets_action : MonoBehaviour
     public AudioClip hitsound;
     public AudioClip shotsound;
     public AudioClip killsound;
+    public AudioClip hukattusound;
     private AudioSource audioSource;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -40,16 +41,16 @@ public class enemy_bullets_action : MonoBehaviour
             breakzanki--;
             if (breakzanki >= 0)
             {
+                audioSource.PlayOneShot(hitsound);
                 hukkatsu(player);
                 mutekitime = Time.time;
                 gameGodscript.muteki = mutekitime;
             }
             else
             {
-                StartCoroutine(LoadGameOverAfterDelay(1.5f));
+                SceneManager.LoadScene("title");
                 audioSource.PlayOneShot(killsound);    //atode kaeru => gameover scene
             }
-            audioSource.PlayOneShot(hitsound);
             gameGodscript.zanki = breakzanki;
             Destroy(gameObject);
         }
@@ -57,13 +58,7 @@ public class enemy_bullets_action : MonoBehaviour
 
     void hukkatsu(GameObject player)
     {
+        audioSource.PlayOneShot(hukattusound);
         Instantiate(player, new Vector3(0f, -3f, 0f), new Quaternion(0f, 0f, 0f, 0f));
-    }
-    
-    private IEnumerator LoadGameOverAfterDelay(float delayTime)
-    {
-        yield return new WaitForSeconds(delayTime);
-        // GameOverシーンへ遷移
-        SceneManager.LoadScene("title");
     }
 }

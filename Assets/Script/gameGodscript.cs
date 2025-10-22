@@ -16,7 +16,12 @@ public class gameGodscript : MonoBehaviour
         muteki = 0f;
         scene = 1;
         score = 0;
-        card = new List<string>();
+        card = new List<string>(5);
+        card.Add("B");
+        card.Add("O");
+        card.Add("M");
+        card.Add("B");
+        card.Add("");
         DontDestroyOnLoad(gameObject);
     }
 }

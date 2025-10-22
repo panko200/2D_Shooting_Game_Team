@@ -8,6 +8,7 @@ TagManager:
   - boss
   - playerBullet
   - word
+  - enemyBullet
   layers:
   - Default
   - TransparentFX

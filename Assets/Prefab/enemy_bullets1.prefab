@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -4004418995427916287}
   m_Layer: 0
   m_Name: enemy_bullets1
-  m_TagString: Untagged
+  m_TagString: enemyBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -172,6 +172,7 @@ MonoBehaviour:
   hitsound: {fileID: 8300000, guid: c3c6b5575ca0344418af55df19d46cb3, type: 3}
   shotsound: {fileID: 8300000, guid: e3b2c21a96fd1174e8d52e0c56cb5e08, type: 3}
   killsound: {fileID: 8300000, guid: b6a19ba7cf64f0b41ae3ca1d06f798f4, type: 3}
+  hukattusound: {fileID: 8300000, guid: 1595e8840b72b0341980a435cdeed5fe, type: 3}
 --- !u!82 &-4004418995427916287
 AudioSource:
   m_ObjectHideFlags: 0

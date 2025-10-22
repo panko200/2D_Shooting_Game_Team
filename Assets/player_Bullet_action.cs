@@ -65,7 +65,7 @@ public class player_Bullet_action : MonoBehaviour
                 SceneManager.LoadScene($"load{gameGodscript.scene}");
                 audioSource.PlayOneShot(bosshitsound);
             }
-            else audioSource.PlayOneShot(hitsound);
+            else { audioSource.PlayOneShot(hitsound); }
             Destroy(gameObject);
         }
     }

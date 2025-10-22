@@ -7,9 +7,16 @@ public class player_move_script : MonoBehaviour
 {
     public float player_move_speed = 5.0f;
 
+    public GameObject shine_bomb;
     public GameObject barrier;
     public GameObject bullet;
 
+    public AudioClip bombsound;
+    private AudioSource audioSource;
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
     void Update()
     {
         // �ړ�������ۑ�����ϐ���p�ӂ���
@@ -43,45 +50,49 @@ public class player_move_script : MonoBehaviour
         // ���ꂪ�Ȃ��Ǝ΂߈ړ�������1.4�{�����Ȃ��Ă��܂�
         transform.Translate(moveDirection.normalized * player_move_speed * Time.deltaTime);
 
-        if (Input.GetKey(KeyCode.Q))    //cardAction
+        if (Input.GetKeyDown(KeyCode.Q))    //cardAction
         {
-            if (card_action("B", "O", "M", "B", ""))    //BOMB action
+            if (card_action("B", "O", "M", "B"))    //BOMB action
             {
                 GameObject[] objs = GameObject.FindGameObjectsWithTag("Enemy");
                 GameObject obj = GameObject.FindWithTag("boss");
                 for (int i = 0; i < objs.Length; i++)
                 {
+                    Instantiate(shine_bomb, objs[i].transform.position, objs[i].transform.rotation);
                     Destroy(objs[i]);
+                    audioSource.PlayOneShot(bombsound);
                 }
                 if (obj)
                 {
+                    Instantiate(shine_bomb, obj.transform.position, obj.transform.rotation);
                     int hp = boss_move.HP;
                     hp -= 30;
                     boss_move.HP = hp;
+                    audioSource.PlayOneShot(bombsound);
                 }
             }
             else if (card_action("G", "U", "A", "R", "D"))  //GUARD action
             {
                 Instantiate(barrier, gameObject.transform.position, gameObject.transform.rotation);
             }
-            else if (card_action("L", "I", "F", "E", ""))   //LIFE action
+            else if (card_action("L", "I", "F", "E"))   //LIFE action
             {
                 int life = gameGodscript.zanki;
                 life += 2;
                 gameGodscript.zanki = life;
             }
-            else if (card_action("S", "K", "I", "P", ""))   //SKIP action
+            else if (card_action("S", "K", "I", "P"))   //SKIP action
             {
                 int skip_scene = gameGodscript.scene;
                 skip_scene++;
                 gameGodscript.scene = skip_scene;
-                SceneManager.LoadScene("loading");
+                SceneManager.LoadScene($"load{gameGodscript.scene}");
             }
             else if (card_action("S", "P", "E", "E", "D"))  //SPEED action
             {
-                player_move_speed += 1.0f;
+                player_move_speed += 2.0f;
             }
-            else if (card_action("F", "I", "R", "E", ""))   //FIRE action
+            else if (card_action("F", "I", "R", "E"))   //FIRE action
             {
                 Instantiate(gameObject, gameObject.transform.position, gameObject.transform.rotation);
             }
@@ -138,32 +149,30 @@ public class player_move_script : MonoBehaviour
             Destroy(other.gameObject);
         }
     }
-    
-    bool card_action(string a,string b, string c, string d, string e)
+
+    bool card_action(params string[] requiredCards)
     {
         List<string> mycard = gameGodscript.card;
-        if (mycard.Contains(a))
+        
+        // 全ての必要なカードが手札に含まれているかチェック
+        foreach (string card in requiredCards)
         {
-            if (mycard.Contains(b))
+            // 1枚でも足りなければ false
+            if (!mycard.Contains(card))
             {
-                if (mycard.Contains(c))
-                {
-                    if (mycard.Contains(d))
-                    {
-                        if (mycard.Contains(e))
-                        {
-                            mycard.Remove(a);
-                            mycard.Remove(b);
-                            mycard.Remove(c);
-                            mycard.Remove(d);
-                            mycard.Remove(e);
-                            gameGodscript.card = mycard;
-                            return true;
-                        }
-                    }
-                }
+                return false;
             }
         }
-        return false;
+
+        // 全て揃っていた場合、カードを消費 (1枚ずつ削除)
+        foreach (string card in requiredCards)
+        {
+            mycard.Remove(card);
+        }
+        
+        // GameGodScript.card は参照型なので再代入は不要だが、コードの明確性のために記述する
+        // gameManager.card = mycard; 
+        
+        return true;
     }
 }
