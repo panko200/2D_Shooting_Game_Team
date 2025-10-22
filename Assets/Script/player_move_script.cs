@@ -11,6 +11,8 @@ public class player_move_script : MonoBehaviour
     public GameObject barrier;
     public GameObject bullet;
 
+    public GameObject muteki_effect;
+
     public AudioClip bombsound;
     private AudioSource audioSource;
     void Start()
@@ -19,16 +21,25 @@ public class player_move_script : MonoBehaviour
     }
     void Update()
     {
-        // �ړ�������ۑ�����ϐ���p�ӂ���
+        if (gameGodscript.muteki + 3.0f <= Time.time)
+        {
+            muteki_effect.SetActive(false);
+        }
+        else
+        {
+            muteki_effect.SetActive(true);
+        }
+
+        // プレイヤーの移動処理
         Vector2 moveDirection = Vector2.zero;
 
-        // ��L�[��������Ă�����AY������1��������
+        // 上方向の入力を受け取る
         if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
         {
             moveDirection.y += 1;
         }
 
-        // ���L�[��������Ă�����AY������-1��������
+        // 下方向の入力を受け取る
         if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
         {
             moveDirection.y -= 1;
