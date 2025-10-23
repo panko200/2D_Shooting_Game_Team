@@ -9,6 +9,8 @@ TagManager:
   - playerBullet
   - word
   - enemyBullet
+  - God
+  - Ranking
   layers:
   - Default
   - TransparentFX

@@ -48,7 +48,7 @@ public class enemy_bullets_action : MonoBehaviour
             }
             else
             {
-                SceneManager.LoadScene("title");
+                SceneManager.LoadScene("gameover");
                 audioSource.PlayOneShot(killsound);    //atode kaeru => gameover scene
             }
             gameGodscript.zanki = breakzanki;

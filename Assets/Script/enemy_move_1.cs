@@ -91,7 +91,7 @@ public class enemy_move_1 : MonoBehaviour
                 }
                 else
                 {
-                    SceneManager.LoadScene("title");    //atode kaeru => gameover scene
+                    SceneManager.LoadScene("gameover");    //atode kaeru => gameover scene
                 }
                 gameGodscript.zanki = breakzanki;
                 Destroy(gameObject);
