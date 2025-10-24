@@ -85,6 +85,7 @@ public class boss_move : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        muteki = gameGodscript.muteki;
         // "Enemy"タグを持つオブジェクトとの衝突で、かつ方向転換が可能な場合のみ実行
         if (other.gameObject.tag == "Enemy")
         {
@@ -105,7 +106,7 @@ public class boss_move : MonoBehaviour
                 }
                 else
                 {
-                    SceneManager.LoadScene("title");    //atode kaeru => gameover scene
+                    SceneManager.LoadScene("gameover");    //atode kaeru => gameover scene
                 }
                 gameGodscript.zanki = breakzanki;
             }

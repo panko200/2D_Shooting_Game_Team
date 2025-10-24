@@ -15,6 +15,8 @@ public class player_move_script : MonoBehaviour
 
     public AudioClip bombsound;
     private AudioSource audioSource;
+
+    public GameObject boss;
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
@@ -106,6 +108,26 @@ public class player_move_script : MonoBehaviour
             else if (card_action("F", "I", "R", "E"))   //FIRE action
             {
                 Instantiate(gameObject, gameObject.transform.position, gameObject.transform.rotation);
+            }
+            else if (card_action("S", "C", "O", "R", "E"))
+            {  //SCORE action
+                int scores = gameGodscript.score;
+                scores *= 3 + gameGodscript.plusscore;
+                gameGodscript.score = scores;
+            }
+            else if (card_action("B", "A", "C", "K"))   //BACK action
+            {
+                gameGodscript.scene -= 1;
+                SceneManager.LoadScene($"load{gameGodscript.scene}");
+            }
+            else if (card_action("S", "T", "A", "R"))   //STAR action
+            {
+                gameGodscript.muteki = Time.time + 2.0f;
+            }
+            else if(card_action("H","A","R","D")) //HARD action
+            {
+                gameGodscript.zanki = 0;
+                gameGodscript.plusscore = 2;
             }
         }
         // card removed by key

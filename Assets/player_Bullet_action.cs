@@ -47,7 +47,7 @@ public class player_Bullet_action : MonoBehaviour
             Destroy(gameObject); //�e��j��
             int scores = gameGodscript.score;
             int scene_number = gameGodscript.scene;
-            scores += scene_number * 20;
+            scores += scene_number * 20 * gameGodscript.plusscore;
             gameGodscript.score = scores;
             
         }
@@ -59,7 +59,7 @@ public class player_Bullet_action : MonoBehaviour
                 scene_number++;
                 gameGodscript.scene = scene_number;
                 int scores = gameGodscript.score;
-                scores += scene_number * 1000;
+                scores += scene_number * 1000 * gameGodscript.plusscore;
                 gameGodscript.score = scores;
                 Destroy(other.gameObject);
                 SceneManager.LoadScene($"load{gameGodscript.scene}");
