@@ -15,7 +15,7 @@ public class gameover_scene : MonoBehaviour
         ranking.Add(score, playerName);
         gameGodscript.rankings = ranking;
         timing = Time.time;
-        StartCoroutine(LoadStageAfterDelay(1.5f));
+        StartCoroutine(LoadStageAfterDelay(5.0f));
     }
 
     private IEnumerator LoadStageAfterDelay(float delayTime)
