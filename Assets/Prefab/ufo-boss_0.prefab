@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -2402641634059281062}
   - component: {fileID: -3031113385262707506}
   - component: {fileID: 1352736776490893604}
+  - component: {fileID: -1166772487050684167}
   m_Layer: 0
   m_Name: ufo-boss_0
   m_TagString: boss
@@ -190,6 +191,20 @@ MonoBehaviour:
   moveSpeed: 2
   shine_bomb: {fileID: 8287802804883300327, guid: 533ec7100e75e034989535d357f40aef, type: 3}
   bossbar: {fileID: 8392424716465849202, guid: 066c2fe79ebfc1646b9b814ec8b6dd91, type: 3}
+--- !u!114 &-1166772487050684167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391444600522709422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9755612efef5b3347bd991b8f06f2964, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet: {fileID: 1531755630902663719, guid: cb8ae66a37833884c90b96fc8867b1df, type: 3}
+  timer: 0
 --- !u!1 &7166269306908749390
 GameObject:
   m_ObjectHideFlags: 0

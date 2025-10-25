@@ -45,6 +45,7 @@ GameObject:
   - component: {fileID: 6156888206393235651}
   - component: {fileID: 5414741207387473750}
   - component: {fileID: 2167617261538271768}
+  - component: {fileID: -2692785464846204442}
   m_Layer: 0
   m_Name: person-boss
   m_TagString: boss
@@ -221,3 +222,19 @@ MonoBehaviour:
   moveSpeed: 3
   shine_bomb: {fileID: 8287802804883300327, guid: 533ec7100e75e034989535d357f40aef, type: 3}
   bossbar: {fileID: 0}
+--- !u!114 &-2692785464846204442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8502230468664250409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 946066d1a2cd750458c1ec12a4425478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  person: {fileID: 8502230468664250409, guid: 75dba3c42a4be2a43bf83763a1d18e9f, type: 3}
+  bullet: {fileID: 1531755630902663719, guid: cb8ae66a37833884c90b96fc8867b1df, type: 3}
+  timerSummon: 0
+  timerShot: 0

@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: -2402641634059281062}
   - component: {fileID: 1915193061177210213}
   - component: {fileID: 965889719527832077}
+  - component: {fileID: 7427920396305078474}
   m_Layer: 0
   m_Name: airplane-boss
   m_TagString: boss
@@ -206,6 +207,20 @@ MonoBehaviour:
   moveSpeed: 4
   shine_bomb: {fileID: 8287802804883300327, guid: 533ec7100e75e034989535d357f40aef, type: 3}
   bossbar: {fileID: 8392424716465849202, guid: 066c2fe79ebfc1646b9b814ec8b6dd91, type: 3}
+--- !u!114 &7427920396305078474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391444600522709422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea14b63307b32c24ba31618f249ac6f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  airplain: {fileID: 391444600522709422, guid: da3b9093634f25048ad86c53989e4a90, type: 3}
+  timer: 0
 --- !u!1 &7166269306908749390
 GameObject:
   m_ObjectHideFlags: 0
