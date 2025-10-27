@@ -219,4 +219,4 @@ MonoBehaviour:
   muteki: 0
   player: {fileID: 3760795920801244003, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
   shine_bomb: {fileID: 8287802804883300327, guid: 533ec7100e75e034989535d357f40aef, type: 3}
-  moveSpeed: 3
+  moveSpeed: 2.3

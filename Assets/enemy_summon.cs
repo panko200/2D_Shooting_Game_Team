@@ -23,7 +23,7 @@ public class enemy_summon : MonoBehaviour
         if ((Time.time - Times) >= nextSummonTime && (Time.time - Times) < 30.0f)
         {
             slider.gameObject.SetActive(false);
-            for (int value = 1; value <= Random.Range(minEnemy, maxEnemy); value++)
+            for (int value = 1; value <= Random.Range(minEnemy, maxEnemy + 1); value++)
             {
                 float x = Random.Range(-10f, 10f);
                 enemy_summmon(enemy, x);
