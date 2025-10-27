@@ -354,10 +354,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 14
+    m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 3
     m_MaxSize: 40
     m_Alignment: 0
     m_AlignByGeometry: 0
@@ -390,8 +390,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -275.8, y: 125.6}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: -275.8, y: 150.9}
+  m_SizeDelta: {x: 160, y: 36.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &539214941
 PrefabInstance:
@@ -439,11 +439,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7674855800496680918, guid: 066c2fe79ebfc1646b9b814ec8b6dd91, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 300
+      value: 427.3
       objectReference: {fileID: 0}
     - target: {fileID: 7674855800496680918, guid: 066c2fe79ebfc1646b9b814ec8b6dd91, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 20
+      value: 40.2
       objectReference: {fileID: 0}
     - target: {fileID: 7674855800496680918, guid: 066c2fe79ebfc1646b9b814ec8b6dd91, type: 3}
       propertyPath: m_LocalPosition.x
@@ -532,8 +532,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -275.8, y: 145.2}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: -275.8, y: 186.3}
+  m_SizeDelta: {x: 160, y: 34.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &602109587
 CanvasRenderer:
@@ -565,10 +565,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 14
+    m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 3
     m_MaxSize: 40
     m_Alignment: 0
     m_AlignByGeometry: 0
@@ -668,8 +668,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -280.9, y: -149.32465}
-  m_SizeDelta: {x: 170.2, y: 30.3507}
+  m_AnchoredPosition: {x: -188.1, y: -187.9}
+  m_SizeDelta: {x: 381.2, y: 30.3507}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &752133903
 MonoBehaviour:

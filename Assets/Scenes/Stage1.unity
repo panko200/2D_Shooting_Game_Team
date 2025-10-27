@@ -398,10 +398,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 14
+    m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 3
     m_MaxSize: 40
     m_Alignment: 0
     m_AlignByGeometry: 0
@@ -434,8 +434,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -275.8, y: 128.6}
-  m_SizeDelta: {x: 160, y: 30}
+  m_AnchoredPosition: {x: -281.8, y: 132.8}
+  m_SizeDelta: {x: 160, y: 39}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1218739060
 GameObject:
@@ -581,7 +581,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -275.8, y: 145.2}
+  m_AnchoredPosition: {x: -280.4, y: 180.3}
   m_SizeDelta: {x: 160, y: 38.9071}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1586172228
@@ -606,10 +606,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 14
+    m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 10
+    m_MinSize: 3
     m_MaxSize: 40
     m_Alignment: 0
     m_AlignByGeometry: 0
@@ -660,7 +660,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -271.82745, y: -149.32465}
+  m_AnchoredPosition: {x: -287, y: -192}
   m_SizeDelta: {x: 188.3451, y: 30.3507}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1640357102
@@ -748,7 +748,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -16.093231, w: 0}
+  m_margin: {x: 0, y: -10.022038, z: -22.77462, w: -10.022085}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1090,7 +1090,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7674855800496680918, guid: 066c2fe79ebfc1646b9b814ec8b6dd91, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 20
+      value: 34.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7674855800496680918, guid: 066c2fe79ebfc1646b9b814ec8b6dd91, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.4651295
+      objectReference: {fileID: 0}
+    - target: {fileID: 7674855800496680918, guid: 066c2fe79ebfc1646b9b814ec8b6dd91, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.3501
       objectReference: {fileID: 0}
     - target: {fileID: 7674855800496680918, guid: 066c2fe79ebfc1646b9b814ec8b6dd91, type: 3}
       propertyPath: m_LocalPosition.x

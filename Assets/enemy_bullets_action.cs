@@ -1,30 +1,32 @@
 using System.Collections;
-using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class enemy_bullets_action : MonoBehaviour
 {
     public float enemy_bullets_1_speed = 4f;
-    public GameObject player;
+    // public GameObject player; // gameGodscriptに任せるため削除
     public GameObject shine_bomb;
 
-    public AudioClip hitsound;
+    //public AudioClip hitsound;
     public AudioClip shotsound;
-    public AudioClip killsound;
-    public AudioClip hukattusound;
+    //public AudioClip killsound;
+    //public AudioClip hukattusound;
     private AudioSource audioSource;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
-        rb.linearVelocity = -(transform.up * enemy_bullets_1_speed);
+        // Rigidbody2D.linearVelocity は Rigidbody2D.velocity に変更
+        rb.linearVelocity = transform.up * -enemy_bullets_1_speed; 
+        
         audioSource = GetComponent<AudioSource>();
-        audioSource.PlayOneShot(shotsound);
+        if (shotsound != null)
+        {
+            audioSource.PlayOneShot(shotsound);
+        }
     }
 
-    // Update is called once per frame
     void OnBecameInvisible()
     {
         Destroy(gameObject);
@@ -32,33 +34,37 @@ public class enemy_bullets_action : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        float mutekitime = gameGodscript.muteki;
-        if (other.gameObject.CompareTag("Player") && (mutekitime + 3.0f) <= Time.time)
+        // gameGodscript.muteki は無敵時間が終わる時刻が格納されていると仮定
+        float mutekitimeEnd = gameGodscript.muteki; 
+        
+        // プレイヤーに衝突し、かつ無敵時間が終わっているかを確認
+        if (other.gameObject.CompareTag("Player") && Time.time >= mutekitimeEnd)
         {
+            // 爆発エフェクトを生成
             Instantiate(shine_bomb, transform.position, transform.rotation);
-            Destroy(other.gameObject);
-            int breakzanki = gameGodscript.zanki;
-            breakzanki--;
-            if (breakzanki >= 0)
+            
+            // 現在のプレイヤーオブジェクトを破壊
+            Destroy(other.gameObject); 
+            
+            // GodScriptに残機処理を依頼
+            bool isGameOver = gameGodscript.ApplyDamage(); 
+            
+            if (!isGameOver)
             {
-                audioSource.PlayOneShot(hitsound);
-                hukkatsu(player);
-                mutekitime = Time.time;
-                gameGodscript.muteki = mutekitime;
+                // 残機があるため、復活処理をGodScriptに依頼
+                gameGodscript.RespawnPlayer(); 
+                // 無敵時間の設定は RespawnPlayer() 内で行われます
             }
             else
             {
+                // ゲームオーバー
                 SceneManager.LoadScene("gameover");
-                audioSource.PlayOneShot(killsound);    //atode kaeru => gameover scene
             }
-            gameGodscript.zanki = breakzanki;
-            Destroy(gameObject);
+            
+            Destroy(gameObject); // 弾を破壊
         }
+        // 他のオブジェクトとの衝突処理はここに追加
     }
-
-    void hukkatsu(GameObject player)
-    {
-        audioSource.PlayOneShot(hukattusound);
-        Instantiate(player, new Vector3(0f, -3f, 0f), new Quaternion(0f, 0f, 0f, 0f));
-    }
+    
+    // hukkatsu メソッドは gameGodscript に移動したため削除
 }

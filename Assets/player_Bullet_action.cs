@@ -12,9 +12,9 @@ public class player_Bullet_action : MonoBehaviour
     public float player_bullet_speed = 4f;
     public GameObject[] card;
 
-    public AudioClip hitsound;
+    //public AudioClip hitsound;
     public AudioClip shotsound;
-    public AudioClip bosshitsound;
+    //public AudioClip bosshitsound;
     private AudioSource audioSource;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -36,7 +36,7 @@ public class player_Bullet_action : MonoBehaviour
         if (other.gameObject.tag == "Enemy") //�����A�G(�^�O)�ƂԂ�������
         {
             float random = UnityEngine.Random.Range(0f, 1.0f);
-            audioSource.PlayOneShot(hitsound);
+            //audioSource.PlayOneShot(hitsound);
             if (random >= 0.2f)
             {
                 int cardRandom = UnityEngine.Random.Range(0, card.Length);
@@ -63,9 +63,8 @@ public class player_Bullet_action : MonoBehaviour
                 gameGodscript.score = scores;
                 Destroy(other.gameObject);
                 SceneManager.LoadScene($"load{gameGodscript.scene}");
-                audioSource.PlayOneShot(bosshitsound);
+                //audioSource.PlayOneShot(bosshitsound);
             }
-            else { audioSource.PlayOneShot(hitsound); }
             Destroy(gameObject);
         }
     }

@@ -14,12 +14,14 @@ public class player_move_script : MonoBehaviour
     public GameObject muteki_effect;
 
     public AudioClip bombsound;
+    public AudioClip hukkatusound;
     private AudioSource audioSource;
 
     public GameObject boss;
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
+        audioSource.PlayOneShot(hukkatusound);
     }
     void Update()
     {

@@ -487,7 +487,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 100, y: 93}
+  m_AnchoredPosition: {x: 168, y: 93}
   m_SizeDelta: {x: 500, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &511555384
@@ -727,7 +727,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 100, y: -121}
+  m_AnchoredPosition: {x: 168, y: -121}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &848852728
@@ -963,6 +963,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rankingsUI: {fileID: 1714685219583973978, guid: a6dbc28cf9de1c645b7ae1f53e009307, type: 3}
+  playerPrefab: {fileID: 3760795920801244003, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
 --- !u!82 &1277141163
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1280,7 +1281,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 100, y: -60.9}
+  m_AnchoredPosition: {x: 168, y: -60.9}
   m_SizeDelta: {x: 160, y: 31.1185}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1600412650
@@ -1355,7 +1356,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.22516078, y: 0.2191884}
   m_AnchorMax: {x: 0.564, y: 0.5}
-  m_AnchoredPosition: {x: -283.1, y: -120.79999}
+  m_AnchoredPosition: {x: -282.66, y: -120.86}
   m_SizeDelta: {x: -100, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1721420166
@@ -1512,11 +1513,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 934028167534793374, guid: a6dbc28cf9de1c645b7ae1f53e009307, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -7
+      value: -4.98
       objectReference: {fileID: 0}
     - target: {fileID: 934028167534793374, guid: a6dbc28cf9de1c645b7ae1f53e009307, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: 0.15
       objectReference: {fileID: 0}
     - target: {fileID: 934028167534793374, guid: a6dbc28cf9de1c645b7ae1f53e009307, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

@@ -199,6 +199,7 @@ MonoBehaviour:
   bullet: {fileID: 5192533536215192873}
   muteki_effect: {fileID: 669133836403436972}
   bombsound: {fileID: 8300000, guid: b6a19ba7cf64f0b41ae3ca1d06f798f4, type: 3}
+  hukkatusound: {fileID: 8300000, guid: 1595e8840b72b0341980a435cdeed5fe, type: 3}
   boss: {fileID: 391444600522709422, guid: 83a179f06aca85148b5848fae3ae9983, type: 3}
 --- !u!50 &1175781562678541663
 Rigidbody2D:

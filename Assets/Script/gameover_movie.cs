@@ -5,13 +5,14 @@ public class gameover_movie : MonoBehaviour
 {
     public GameObject player;
     public GameObject boom;
-    float timer = Time.time;
-
-    public AudioClip gameover_bgm;
-    private AudioSource audioSource;
+    public float timer;
+    //public AudioClip gameover_bgm;
+    //private AudioSource audioSource;
     void Start()
     {
-        audioSource = gameObject.AddComponent<AudioSource>();
+        timer = Time.time;
+
+        //audioSource = gameObject.AddComponent<AudioSource>();
     }
     // Update is called once per frame
     void Update()
@@ -24,7 +25,7 @@ public class gameover_movie : MonoBehaviour
         if( timer + 0.8f <= Time.time)
         {
             timer = Time.time;
-            audioSource.PlayOneShot(gameover_bgm);
+            //audioSource.PlayOneShot(gameover_bgm);
             float boom_posX = Random.Range(-1.5f, 1.5f);
             float boom_posY = Random.Range(-1.5f, 1.5f);
             Instantiate(boom, player.transform.position + new Vector3(boom_posX, boom_posY, 0), Quaternion.identity);
