@@ -27,8 +27,8 @@ public class gameclear_movie : MonoBehaviour
         //ランキング表示
         string playerName = gameGodscript.playerName;
         int score = gameGodscript.score;
-        SortedDictionary<int, string> ranking = gameGodscript.rankings;
-        ranking.Add(score, playerName);
+        SortedDictionary<string, int> ranking = gameGodscript.rankings;
+        ranking[playerName] = score;
         gameGodscript.rankings = ranking;
         talkimage.enabled = false;
         clearimage.enabled = false;

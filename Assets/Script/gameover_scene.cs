@@ -11,8 +11,8 @@ public class gameover_scene : MonoBehaviour
     {
         string playerName = gameGodscript.playerName;
         int score = gameGodscript.score;
-        SortedDictionary<int, string> ranking = gameGodscript.rankings;
-        ranking.Add(score, playerName);
+        SortedDictionary<string, int> ranking = gameGodscript.rankings;
+        ranking[playerName] = score;
         gameGodscript.rankings = ranking;
         timing = Time.time;
         StartCoroutine(LoadStageAfterDelay(5.0f));

@@ -11,7 +11,7 @@ public class gameGodscript : MonoBehaviour
     public static int score;
     public static string playerName;
     public static int plusscore = 1;
-    public static SortedDictionary<int, string> rankings = new SortedDictionary<int, string>();
+    public static SortedDictionary<string, int> rankings = new SortedDictionary<string, int>();
     public static List<string> card;
     
     // インスペクターで設定する変数
