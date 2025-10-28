@@ -200,8 +200,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c1a6abc378cef64da0f1d1ed775aafb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  limit_position_left: -10
-  limit_position_right: 10
+  limit_position_left: -7.64
+  limit_position_right: 7.64
   muteki: 0
   player: {fileID: 3760795920801244003, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
   moveSpeed: 4

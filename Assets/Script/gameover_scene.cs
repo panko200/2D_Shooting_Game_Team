@@ -2,10 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using UnityEngine.UI;
 
 public class gameover_scene : MonoBehaviour
 {
     public static float timing;
+    public Text overText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -14,6 +16,7 @@ public class gameover_scene : MonoBehaviour
         SortedDictionary<string, int> ranking = gameGodscript.rankings;
         ranking[playerName] = score;
         gameGodscript.rankings = ranking;
+        overText.text = string.Format("ThankYouForPlaying!\n名前：{0}\nスコア：{1}", gameGodscript.playerName, gameGodscript.score);
         timing = Time.time;
         StartCoroutine(LoadStageAfterDelay(5.0f));
     }

@@ -59,7 +59,7 @@ public class boss_move : MonoBehaviour
             currentPosition.x -= moveSpeed * Time.deltaTime;
         }
 
-        if (currentPosition.y >= 4)
+        if (currentPosition.y >= 2.7)
         {
             currentPosition.y -= moveSpeed * Time.deltaTime;
         }

@@ -3,6 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System.Collections;
 
 public class player_Bullet_action : MonoBehaviour
 {
@@ -12,7 +13,7 @@ public class player_Bullet_action : MonoBehaviour
 
     //public AudioClip hitsound;
     public AudioClip shotsound;
-    //public AudioClip bosshitsound;
+    public AudioClip bosshitsound;
     private AudioSource audioSource;
     
     void Start()
@@ -68,11 +69,12 @@ public class player_Bullet_action : MonoBehaviour
                 
                 // ボス撃破スコアを加算 (計算も直接静的変数に加算)
                 gameGodscript.score += (nextSceneNumber * 1000 * gameGodscript.plusscore);
-                
+                audioSource.PlayOneShot(bosshitsound);
+                Instantiate(shine_bomb, other.gameObject.transform.position, other.gameObject.transform.rotation);
                 Destroy(other.gameObject);
-                
+
                 // 次のロードシーンへ移動
-                SceneManager.LoadScene($"load{gameGodscript.scene}"); 
+                SceneManager.LoadScene($"load{gameGodscript.scene}");
             }
             Destroy(gameObject); // 弾を破壊
         }
