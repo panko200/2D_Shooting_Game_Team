@@ -98,6 +98,14 @@ public class gameclear_movie : MonoBehaviour
     
     private IEnumerator Gotitle(float times)
     {
+        //スコアなどの初期化
+        gameGodscript.score = 0;
+        gameGodscript.zanki = 3;
+        gameGodscript.scene = 1;
+        gameGodscript.playerName = "";
+        gameGodscript.card = new List<string>();
+        gameGodscript.muteki = 0f;
+        gameGodscript.plusscore = 1;
         yield return new WaitForSeconds(times);
         SceneManager.LoadScene("title");
     }

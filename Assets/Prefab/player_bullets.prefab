@@ -131,6 +131,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shine_bomb: {fileID: 8287802804883300327, guid: 533ec7100e75e034989535d357f40aef, type: 3}
+  boss_shine_bomb: {fileID: 221025543802925538, guid: b5c168e7decd2eb409887fcca3405bda, type: 3}
   player_bullet_speed: 10
   card:
   - {fileID: 8568758040352035753, guid: a1263fe8ca47052449351712bb1ec164, type: 3}
@@ -159,7 +160,6 @@ MonoBehaviour:
   - {fileID: 2018893022007334317, guid: 6c5ed9c098dee9e468aee8e631516913, type: 3}
   - {fileID: 1906170731594949013, guid: 201710abb6782b947b3e2d8ded9a1722, type: 3}
   - {fileID: 8408217965430242337, guid: a0406b05cce08dc4b92ed6556444be99, type: 3}
-  hitsound: {fileID: 8300000, guid: c3c6b5575ca0344418af55df19d46cb3, type: 3}
   shotsound: {fileID: 8300000, guid: e3b2c21a96fd1174e8d52e0c56cb5e08, type: 3}
   bosshitsound: {fileID: 8300000, guid: b6a19ba7cf64f0b41ae3ca1d06f798f4, type: 3}
 --- !u!70 &8289460204355772978

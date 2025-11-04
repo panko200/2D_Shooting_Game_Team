@@ -204,10 +204,7 @@ public class player_move_script : MonoBehaviour
         {
             mycard.Remove(card);
         }
-        
-        // GameGodScript.card は参照型なので再代入は不要だが、コードの明確性のために記述する
-        // gameManager.card = mycard; 
-        
+        audioSource.PlayOneShot(hukkatusound);
         return true;
     }
 }
