@@ -23,6 +23,9 @@ public class gameover_scene : MonoBehaviour
 
     private IEnumerator LoadStageAfterDelay(float delayTime)
     {
+        //移動開始
+        Debug.Log("ローディング画面での待機を開始します。");
+        yield return new WaitForSeconds(delayTime);
         //スコアなどの初期化
         gameGodscript.score = 0;
         gameGodscript.zanki = 3;
@@ -31,9 +34,6 @@ public class gameover_scene : MonoBehaviour
         gameGodscript.card = new List<string>();
         gameGodscript.muteki = 0f;
         gameGodscript.plusscore = 1;
-        //移動開始
-        Debug.Log("ローディング画面での待機を開始します。");
-        yield return new WaitForSeconds(delayTime);
         // titleへ遷移
         SceneManager.LoadScene("title");
     }
