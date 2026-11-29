@@ -76,3 +76,7 @@ crashlytics-build.properties
 # The problematic lines from your original .gitignore are removed here.
 # For example, if you want to ignore specific large downloaded assets:
 # /[Aa]ssets/DownloadedAssets/SomeLargeAssetPack/
+
+/[Aa]ssets/Audio/
+/[Aa]ssets/Image/
+/[Aa]ssets/Font/

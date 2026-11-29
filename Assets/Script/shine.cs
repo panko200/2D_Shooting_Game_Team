@@ -22,7 +22,6 @@ public class shine : MonoBehaviour
             audioSource.PlayOneShot(hukkatuSound);
         }
     }
-    // Update is called once per frame
     void Update()
     {
         now_Timer += Time.deltaTime;

@@ -4,13 +4,10 @@ public class ufoBoss_action : MonoBehaviour
 {
     public GameObject bullet;
     public float timer;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         timer = Time.time;
     }
-
-    // Update is called once per frame
     void Update()
     {
         if (Time.time - timer > 3f)

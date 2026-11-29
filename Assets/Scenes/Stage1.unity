@@ -1579,6 +1579,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: player
       objectReference: {fileID: 0}
+    - target: {fileID: 4135282272669006035, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
+      propertyPath: bombsound
+      value: 
+      objectReference: {fileID: 8300000, guid: a86a5befe2df1b84d80be34a3d3b02e8, type: 3}
     - target: {fileID: 5888628137149391982, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0

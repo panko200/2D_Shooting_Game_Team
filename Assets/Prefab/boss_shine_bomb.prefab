@@ -202,4 +202,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7093fdef414daf4cb311b271552008c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bosshitsound: {fileID: 8300000, guid: b6a19ba7cf64f0b41ae3ca1d06f798f4, type: 3}
+  bosshitsound: {fileID: 8300000, guid: a86a5befe2df1b84d80be34a3d3b02e8, type: 3}

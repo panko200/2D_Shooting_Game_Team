@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1174931776061887609}
   - component: {fileID: 821857067418183617}
   - component: {fileID: -5233151684036867479}
-  - component: {fileID: -4508324504405968700}
+  - component: {fileID: 8381730647519955367}
   m_Layer: 0
   m_Name: I
   m_TagString: word
@@ -37,6 +37,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1174931776061887609
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -55,6 +56,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -76,9 +79,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: -5465646382484160345, guid: 59f78f0d015ff754d8ccce7e3c52c5d9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -88,7 +93,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!61 &821857067418183617
 BoxCollider2D:
@@ -163,7 +167,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &-4508324504405968700
+--- !u!114 &8381730647519955367
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -172,7 +176,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6003983432607358388}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e35fe51f5edcd84d81db5cfdd94ad79, type: 3}
+  m_Script: {fileID: 11500000, guid: 0301607b2ccdf1347ad4dba87a488218, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  enemy_move_straight_speed: 5
+  m_EditorClassIdentifier: Assembly-CSharp::card_move
+  card_move_speed: 5

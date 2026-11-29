@@ -107,7 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   death_timer: 0.4
   hukkatuSound: {fileID: 8300000, guid: 1595e8840b72b0341980a435cdeed5fe, type: 3}
-  hitSound: {fileID: 8300000, guid: c3c6b5575ca0344418af55df19d46cb3, type: 3}
+  hitSound: {fileID: 8300000, guid: aba921465c66e074ea90894854d69c87, type: 3}
 --- !u!82 &-6299798466510518417
 AudioSource:
   m_ObjectHideFlags: 0
