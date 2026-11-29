@@ -43,8 +43,8 @@ GameObject:
   - component: {fileID: 3443000621502516763}
   - component: {fileID: 5180198826758801325}
   - component: {fileID: 6156888206393235651}
-  - component: {fileID: 5414741207387473750}
   - component: {fileID: 3012971568440298332}
+  - component: {fileID: -8059549976377272794}
   m_Layer: 0
   m_Name: person
   m_TagString: Enemy
@@ -70,6 +70,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3443000621502516763
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -88,6 +89,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -109,9 +112,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 6861894420282137670, guid: 1c78724099529ce438d3549074bfd956, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -121,7 +126,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!50 &5180198826758801325
 Rigidbody2D:
@@ -187,21 +191,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0.0095, y: 0}
   m_Size: {x: 0.08, y: 0.17}
   m_Direction: 0
---- !u!114 &5414741207387473750
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8502230468664250409}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72f1280796acc4b4495fb1d663278b54, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemy_bullets: {fileID: 1531755630902663719, guid: cb8ae66a37833884c90b96fc8867b1df, type: 3}
-  enemy_bullets_init_position: {fileID: 111314963208402318}
-  enemy_fireRate: 0.6
 --- !u!114 &3012971568440298332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214,9 +203,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a6e15b056e19c34b945568919a9159c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  limit_position_left: -10
-  limit_position_right: 10
+  limit_position_left: -10.35
+  limit_position_right: 10.35
   muteki: 0
   player: {fileID: 3760795920801244003, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
   shine_bomb: {fileID: 8287802804883300327, guid: 533ec7100e75e034989535d357f40aef, type: 3}
   moveSpeed: 2.3
+--- !u!114 &-8059549976377272794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8502230468664250409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f35149d017f67547b58a55d0025f778, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::enemy_shot
+  enemy_bullets: {fileID: 1531755630902663719, guid: cb8ae66a37833884c90b96fc8867b1df, type: 3}
+  enemy_bullets_init_position: {fileID: 0}
+  enemy_fireRate: 1

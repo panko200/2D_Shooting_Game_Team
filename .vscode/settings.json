@@ -66,5 +66,5 @@
     "explorer.fileNesting.patterns": {
         "*.sln": "*.csproj"
     },
-    "dotnet.defaultSolution": "2D_shooting_Game_Team.sln"
+    "dotnet.defaultSolution": "2D_Shooting_Game_Team.slnx"
 }

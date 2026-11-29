@@ -25,16 +25,17 @@ public class gameclear_movie : MonoBehaviour
         string Thetexts = "あ,り,が,と,う,、,\n,き,み,た,ち,の,お,か,げ,で,こ,の,学,校,を,支,配,す,る,こ,と,が,で,き,た,。,\n,次,は,ど,こ,を,支,配,す,る,の,か,考,え,て,お,い,て,く,れ,\n,で,は,、,さ,ら,ば,だ,。,";
         texts = Thetexts.Split(",");
         //ランキング表示
+        /*
         string playerName = gameGodscript.playerName;
         int score = gameGodscript.score;
         SortedDictionary<string, int> ranking = gameGodscript.rankings;
         ranking[playerName] = score;
         gameGodscript.rankings = ranking;
+        */
         talkimage.enabled = false;
         clearimage.enabled = false;
     }
 
-    // Update is called once per frame
     void Update()
     {
         speed = 3.0f;

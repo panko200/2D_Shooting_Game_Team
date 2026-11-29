@@ -10,11 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 7358272462907062203}
   - component: {fileID: 5225627553239233477}
-  - component: {fileID: 296424949827329338}
   - component: {fileID: -2402641634059281062}
   - component: {fileID: -3031113385262707506}
   - component: {fileID: 1352736776490893604}
   - component: {fileID: -1166772487050684167}
+  - component: {fileID: -2354239847186776130}
   m_Layer: 0
   m_Name: ufo-boss_0
   m_TagString: boss
@@ -40,6 +40,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5225627553239233477
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -58,6 +59,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -79,10 +82,12 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 3806838623962457743, guid: 819347562b5819e41a2a1f1d85d1482a, type: 3}
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 3806838623962457743, guid: fa0dc0796d13cea488f1239ead7323d6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -91,23 +96,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &296424949827329338
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 391444600522709422}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72f1280796acc4b4495fb1d663278b54, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemy_bullets: {fileID: 1531755630902663719, guid: cb8ae66a37833884c90b96fc8867b1df, type: 3}
-  enemy_bullets_init_position: {fileID: 4185779630484577305}
-  enemy_fireRate: 1
 --- !u!50 &-2402641634059281062
 Rigidbody2D:
   serializedVersion: 5
@@ -184,8 +173,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c1a6abc378cef64da0f1d1ed775aafb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  limit_position_left: -7.45
-  limit_position_right: 7.45
+  limit_position_left: -9.6
+  limit_position_right: 9.6
   muteki: 0
   player: {fileID: 3760795920801244003, guid: a96358ac2046a774fb8c164ecccbd78c, type: 3}
   moveSpeed: 2
@@ -205,6 +194,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bullet: {fileID: 1531755630902663719, guid: cb8ae66a37833884c90b96fc8867b1df, type: 3}
   timer: 0
+--- !u!114 &-2354239847186776130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391444600522709422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f35149d017f67547b58a55d0025f778, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::enemy_shot
+  enemy_bullets: {fileID: 1531755630902663719, guid: cb8ae66a37833884c90b96fc8867b1df, type: 3}
+  enemy_bullets_init_position: {fileID: 0}
+  enemy_fireRate: 1
 --- !u!1 &7166269306908749390
 GameObject:
   m_ObjectHideFlags: 0
