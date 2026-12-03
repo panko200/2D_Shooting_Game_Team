@@ -1,4 +1,8 @@
 # Juppyter
+[![Release](https://img.shields.io/github/v/release/panko200/2D_Shooting_Game_Team)](https://github.com/panko200/2D_Shooting_Game_Team)
+[![Downloads](https://img.shields.io/github/downloads/panko200/2D_Shooting_Game_Team/total)](https://github.com/panko200/2D_Shooting_Game_Team/releases/latest)
+[![License](https://img.shields.io/github/license/panko200/2D_Shooting_Game_Team)](https://github.com/panko200/2D_Shooting_Game_Team/blob/main/LICENSE)
+[![Last Commit](https://img.shields.io/github/last-commit/panko200/2D_Shooting_Game_Team)](https://github.com/panko200/2D_Shooting_Game_Team/commits/main)
 
 ## 概要
 
